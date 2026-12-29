@@ -1,7 +1,10 @@
 """Spec-to-Server Price Finder (`sci find`) backed by strict 15/day, 5-offer API."""
 
+import http.client
 import json
 import re
+import socket
+import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -10,7 +13,9 @@ from typing import Any, Dict, List, Optional
 from .ui import AuditReport, CheckItem, STATUS_FAIL, STATUS_INFO, STATUS_PASS, STATUS_WARN
 
 
-CLI_FIND_ENDPOINT = "https://servercostindex.online/api/cli-find"
+CLI_FIND_HOST = "servercostindex.online"
+CLI_FIND_PATH = "/api/cli-find/"
+CLI_FIND_ENDPOINT = f"https://{CLI_FIND_HOST}{CLI_FIND_PATH}"
 
 
 def parse_natural_query(text: str) -> Dict[str, str]:
@@ -76,13 +81,66 @@ def parse_natural_query(text: str) -> Dict[str, str]:
     return params
 
 
+def _resolve_via_doh(hostname: str, timeout: int = 6) -> Optional[str]:
+    """Resolve hostname A record via DNS-over-HTTPS when local OS DNS fails."""
+    for doh_url in (
+        f"https://dns.google/resolve?name={urllib.parse.quote(hostname)}&type=A",
+        f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(hostname)}&type=A",
+    ):
+        try:
+            req = urllib.request.Request(doh_url, headers={"Accept": "application/dns-json"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            for ans in data.get("Answer") or []:
+                if ans.get("type") == 1 and ans.get("data"):
+                    return str(ans["data"])
+        except Exception:
+            continue
+    return None
+
+
+def _https_get_with_sni(ip: str, hostname: str, path_qs: str, timeout: int = 12) -> Dict[str, Any]:
+    """Connect directly to resolved IP while verifying TLS certificate for hostname via SNI."""
+    ctx = ssl.create_default_context()
+    raw_sock = socket.create_connection((ip, 443), timeout=timeout)
+    tls_sock = ctx.wrap_socket(raw_sock, server_hostname=hostname)
+    conn = http.client.HTTPSConnection(hostname, 443, timeout=timeout, context=ctx)
+    conn.sock = tls_sock
+    try:
+        conn.request(
+            "GET",
+            path_qs,
+            headers={
+                "Host": hostname,
+                "User-Agent": "servercostindex-online/0.2.1",
+                "Accept": "application/json",
+            },
+        )
+        resp = conn.getresponse()
+        body = resp.read().decode("utf-8", errors="replace")
+        if resp.status in (301, 302, 307, 308):
+            loc = resp.getheader("Location")
+            if loc and loc.startswith("/"):
+                conn.close()
+                return _https_get_with_sni(ip, hostname, loc, timeout=timeout)
+        try:
+            parsed = json.loads(body)
+        except json.JSONDecodeError:
+            parsed = {"error": f"HTTP {resp.status}: {body[:200]}"}
+        if resp.status >= 400:
+            parsed["_http_status"] = resp.status
+        return parsed
+    finally:
+        conn.close()
+
+
 def fetch_matching_offers(params: Dict[str, str], timeout: int = 12) -> Dict[str, Any]:
     qs = urllib.parse.urlencode(params)
     url = f"{CLI_FIND_ENDPOINT}?{qs}"
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "servercostindex-online/0.2.0",
+            "User-Agent": "servercostindex-online/0.2.1",
             "Accept": "application/json",
         },
     )
@@ -97,6 +155,15 @@ def fetch_matching_offers(params: Dict[str, str], timeout: int = 12) -> Dict[str
             err = {"error": body[:200]}
         err["_http_status"] = exc.code
         return err
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, socket.gaierror) or "getaddrinfo" in str(exc).lower():
+            ip = _resolve_via_doh(CLI_FIND_HOST)
+            if ip:
+                try:
+                    return _https_get_with_sni(ip, CLI_FIND_HOST, f"{CLI_FIND_PATH}?{qs}", timeout=timeout)
+                except Exception as sni_exc:
+                    return {"error": f"Network error (DoH fallback): {sni_exc}", "_http_status": 0}
+        return {"error": f"Network error: {exc}", "_http_status": 0}
     except Exception as exc:
         return {"error": f"Network error: {exc}", "_http_status": 0}
 
@@ -180,8 +247,10 @@ def build_find_report(
     else:
         for idx, o in enumerate(offers[:5], start=1):
             cur = o.get("currency", "USD")
-            promo = o.get("promo_price") or "?"
-            renew = o.get("renewal_price") or promo
+            renew = o.get("renewal_price")
+            promo = o.get("promo_price") or renew or "?"
+            renew_disp = renew or promo
+            unit = "/hr" if o.get("billing_period") == "hourly" else "/mo"
             vcpu = o.get("vcpu") or "?"
             ram = o.get("ram_gb")
             ram_s = f"{ram} GB RAM" if ram else "? GB RAM"
@@ -189,13 +258,13 @@ def build_find_report(
             disk_s = f"{disk} GB" if disk else "custom disk"
             p25 = o.get("port_25_policy", "unknown")
             verif = o.get("verification_status", "unverified")
-            cliff_warn = str(renew) != str(promo)
+            cliff_warn = str(renew_disp) != str(promo)
             status = STATUS_WARN if cliff_warn else STATUS_PASS
             items.append(
                 CheckItem(
                     label=f"#{idx} {o.get('provider')} · {o.get('plan_name')}",
                     status=status,
-                    value=f"{promo} {cur}/mo (renew: {renew} {cur}) · {vcpu} vCPU · {ram_s} · {disk_s}",
+                    value=f"{promo} {cur}{unit} (renew: {renew_disp} {cur}) · {vcpu} vCPU · {ram_s} · {disk_s}",
                     detail=f"Status: {verif} · Port 25: {p25} · IPv4: {'yes' if o.get('ipv4_included') else 'no'}",
                     fix=f"Fact-check & Order: {o.get('fact_check_url')}",
                 )

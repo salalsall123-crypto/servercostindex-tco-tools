@@ -20,6 +20,36 @@ pipx run servercostindex-online vps
 # Option C: install into your active venv / local user
 pip install servercostindex-online
 sci --help
+
+# Option D (Windows): if Python is not on PATH, run via full Scripts path:
+# C:\Users\<user>\AppData\Local\Programs\Python\Python315\Scripts\pip.exe install servercostindex-online
+# C:\Users\<user>\AppData\Local\Programs\Python\Python315\Scripts\sci.exe --help
+```
+
+---
+
+## Tutorial 6: Find Matching VPS & GPU Offers (`sci find` — New in `v0.2.0`)
+
+Search the live ServerCostIndex catalog using natural language or structured flags. To protect data integrity and keep responses fast, the CLI API returns the **top 5 closest matches** (`15 requests/IP/day`) with direct **Fact-Check & Order** links to `servercostindex.online`:
+
+```bash
+# Natural-language query:
+uvx servercostindex-online find "cheap 4 go vps" --md
+
+# Structured GPU & VPS filters:
+uvx servercostindex-online find --category gpu --ram 16
+uvx servercostindex-online find --ram 8 --location DE --port25 --no-renewal-trap
+```
+
+**Real Output (`sci find "cheap 4 go vps" --md`):**
+
+```markdown
+| Check | Status | Result | Notes |
+| --- | --- | --- | --- |
+| #2 HostBrr · EPYC-4GBrr IPv4 NAT | PASS | 2.75 USD/mo (renew: 2.75 USD) · 1.0 vCPU · 4 GB RAM · 60.0 GB | Status: verified · Port 25: ticket_unblock · IPv4: no Fix: `Fact-check & Order: https://servercostindex.online/en/plans/hostbrr-epyc-4gbrr-ipv4-nat-vps-4gb/` |
+| #3 HostBrr · Value 4GB | PASS | 3.0 EUR/mo (renew: 3.0 EUR) · 1.0 vCPU · 4 GB RAM · 30.0 GB | Status: verified · Port 25: ticket_unblock · IPv4: yes Fix: `Fact-check & Order: https://servercostindex.online/en/plans/hostbrr-value-4gb-vps-4gb/` |
+| #5 OVHcloud · VPS-1 | PASS | 3.81 EUR/mo (renew: 3.81 EUR) · 2 vCPU · 4 GB RAM · 40 GB | Status: unverified · Port 25: ticket_unblock · IPv4: yes Fix: `Fact-check & Order: https://servercostindex.online/en/plans/ovhcloud-vps-1-vps-4gb/` |
+| API Quota | INFO | 5/5 offers shown · 14/15 requests remaining today | |
 ```
 
 ---

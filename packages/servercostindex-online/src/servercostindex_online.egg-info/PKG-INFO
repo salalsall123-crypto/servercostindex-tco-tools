@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: servercostindex-online
-Version: 0.2.0
+Version: 0.2.1
 Summary: Read-only, zero-dependency 15-second Day-1 Server & GPU Truth CLI (VPS oversell, Docker-UFW leaks, CUDA/vLLM preflight, TCO math).
 Author-email: ServerCostIndex <corrections@servercostindex.online>
 License: MIT
