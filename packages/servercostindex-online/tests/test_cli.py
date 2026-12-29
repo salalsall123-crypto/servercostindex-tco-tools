@@ -7,6 +7,7 @@ from servercostindex_online.checks_firewall import parse_docker_public_ports, pa
 from servercostindex_online.checks_gpu import estimate_vram_fit, evaluate_driver_cuda_matrix
 from servercostindex_online.checks_vps import classify_cpu_generation
 from servercostindex_online.cli import main
+from servercostindex_online.find import parse_natural_query
 from servercostindex_online.tco import calculate_llm_tco, calculate_vps_tco
 from servercostindex_online.ui import (
     AuditReport,
@@ -86,6 +87,14 @@ class TestServerCostIndexCLI(unittest.TestCase):
 
         rc = main(["tco", "vps", "--promo", "5", "--renewal", "10", "--json"])
         self.assertEqual(rc, 0)
+
+    def test_parse_natural_query(self) -> None:
+        p = parse_natural_query("cheap 4 go vps 2 cpu germany kvm port 25")
+        self.assertEqual(p["category"], "vps")
+        self.assertEqual(p["min_ram_gb"], "4")
+        self.assertEqual(p["location"], "DE")
+        self.assertEqual(p["virtualization"], "kvm")
+        self.assertEqual(p["port_25"], "open")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+LICENSE
+README.md
+pyproject.toml
+src/servercostindex_online/__init__.py
+src/servercostindex_online/checks_firewall.py
+src/servercostindex_online/checks_gpu.py
+src/servercostindex_online/checks_vps.py
+src/servercostindex_online/cli.py
+src/servercostindex_online/find.py
+src/servercostindex_online/tco.py
+src/servercostindex_online/ui.py
+src/servercostindex_online.egg-info/PKG-INFO
+src/servercostindex_online.egg-info/SOURCES.txt
+src/servercostindex_online.egg-info/dependency_links.txt
+src/servercostindex_online.egg-info/entry_points.txt
+src/servercostindex_online.egg-info/top_level.txt
+tests/test_cli.py

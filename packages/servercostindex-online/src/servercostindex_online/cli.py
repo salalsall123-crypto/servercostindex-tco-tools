@@ -8,6 +8,7 @@ from . import __version__
 from .checks_firewall import run_firewall_audit
 from .checks_gpu import run_gpu_audit
 from .checks_vps import run_vps_audit
+from .find import build_find_report
 from .tco import build_llm_tco_report, build_vps_tco_report
 from .ui import AuditReport, Theme, render_json, render_markdown, render_terminal
 
@@ -35,7 +36,8 @@ def _print_banner_menu(theme: Theme) -> None:
     print(f"  {theme.bold('[3]')} {theme.brand('gpu')}        Cloud GPU topology, CUDA/vLLM Error 803 & VRAM fit check")
     print(f"  {theme.bold('[4]')} {theme.brand('tco vps')}    24-month VPS TCO + Year-2 renewal cliff calculator")
     print(f"  {theme.bold('[5]')} {theme.brand('tco llm')}    Self-hosted GPU cost per 1M tokens calculator")
-    print(f"  {theme.bold('[6]')} {theme.brand('audit')}      Run all local audits (vps + firewall + gpu)")
+    print(f"  {theme.bold('[6]')} {theme.brand('find')}       Search top 5 matching VPS/GPU offers (15 req/day)")
+    print(f"  {theme.bold('[7]')} {theme.brand('audit')}      Run all local audits (vps + firewall + gpu)")
     print("")
 
 
@@ -55,7 +57,9 @@ def _interactive_choose(theme: Theme) -> Optional[List[str]]:
         "gpu": ["gpu"],
         "4": ["tco", "vps", "--promo", "5.0", "--renewal", "12.0", "--ipv4", "2.0", "--backups-pct", "20"],
         "5": ["tco", "llm", "--hourly", "1.49", "--tps", "65", "--duty", "50"],
-        "6": ["audit"],
+        "6": ["find", "4gb vps"],
+        "find": ["find", "4gb vps"],
+        "7": ["audit"],
         "audit": ["audit"],
     }
     if choice in ("q", "quit", "exit", ""):
@@ -104,6 +108,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_tco_llm.add_argument("--tps", type=float, required=True, help="Sustained batched tokens/sec")
     p_tco_llm.add_argument("--duty", type=float, default=50.0, help="Duty cycle %% (default: 50)")
     p_tco_llm.add_argument("--storage", type=float, default=0.0, help="Idle storage monthly cost ($)")
+
+    p_find = sub.add_parser("find", parents=[common], help="Find top 5 matching VPS/GPU offers with fact-check URLs (15/day)")
+    p_find.add_argument("query", nargs="*", help="Free-text spec query (e.g. 'cheap 4gb vps germany')")
+    p_find.add_argument("--category", choices=["vps", "gpu", "dedicated", "cloud"], help="Server category")
+    p_find.add_argument("--ram", type=float, dest="min_ram_gb", help="Minimum RAM in GB")
+    p_find.add_argument("--location", help="Country/location code (e.g. DE, FR, US)")
+    p_find.add_argument("--port25", action="store_true", help="Require open Port 25 (SMTP)")
+    p_find.add_argument("--no-renewal-trap", action="store_true", help="Exclude plans with renewal price hikes")
+    p_find.add_argument("--ipv4", action="store_true", help="Require included IPv4")
+    p_find.add_argument("--lang", default="en", help="Language for fact-check URLs (default: en)")
 
     return parser
 
@@ -154,6 +168,20 @@ def main(argv: Optional[List[str]] = None) -> int:
             if rc != 0:
                 exit_code = rc
         return exit_code
+
+    if args.command == "find":
+        q_text = " ".join(args.query).strip() if getattr(args, "query", None) else None
+        rep = build_find_report(
+            query_text=q_text,
+            category=args.category,
+            min_ram_gb=args.min_ram_gb,
+            location=args.location,
+            port_25=args.port25,
+            no_renewal_trap=args.no_renewal_trap,
+            ipv4=args.ipv4,
+            lang=args.lang,
+        )
+        return _emit(rep, args, theme)
 
     if args.command == "tco":
         if args.tco_mode == "vps":

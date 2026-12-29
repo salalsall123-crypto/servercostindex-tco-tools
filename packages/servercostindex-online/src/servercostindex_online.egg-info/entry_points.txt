@@ -1,0 +1,4 @@
+[console_scripts]
+sci = servercostindex_online.cli:main
+servercostindex = servercostindex_online.cli:main
+servercostindex-online = servercostindex_online.cli:main
