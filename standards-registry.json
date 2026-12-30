@@ -1,0 +1,513 @@
+{
+  "registry_version": "SCI-STD-2027.1",
+  "generated_at": "2026-12-30T16:52:00Z",
+  "sec03_notice": "Metadata-only institutional standards registry. Contains zero proprietary server pricing rows or bulk provider catalogs.",
+  "non_endorsement_notice": "Referencing external standards, RFCs, or peer-reviewed research establishes methodological attribution only and never constitutes certification, endorsement, or sponsorship by any standards body, vendor, or university.",
+  "standards": [
+    {
+      "standard_id": "NIST-SP-800-145",
+      "priority_tier": "P0",
+      "group_number": 2,
+      "organization": "NIST (National Institute of Standards and Technology)",
+      "standard_name": "The NIST Definition of Cloud Computing (SP 800-145)",
+      "standard_version": "SP 800-145 Final",
+      "publication_date": "2011-09-01",
+      "lifecycle_status": "Active",
+      "official_source": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Requirements implemented",
+      "evidence_category": "Standard-derived",
+      "implementation_scope": "Defines IaaS vs PaaS vs Bare Metal classification boundaries across comparisons, preventing shared game servers or container PaaS tiers from mixing into general-purpose VPS rankings.",
+      "known_deviations": [
+        "Extends NIST IaaS definitions with bare-metal single-tenant dedicated slices and hourly cloud GPU classes."
+      ],
+      "allowed_claim_template": "Service tiers follow NIST SP 800-145 IaaS/PaaS classification boundaries.",
+      "forbidden_claims": [
+        "Never claim NIST certification or federal compliance endorsement for ServerCostIndex."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "ISO-IEC-22123-1",
+      "priority_tier": "P0",
+      "group_number": 2,
+      "organization": "ISO/IEC",
+      "standard_name": "Cloud Computing — Vocabulary (ISO/IEC 22123-1, superseding ISO/IEC 17788:2014)",
+      "standard_version": "22123-1:2023",
+      "publication_date": "2023-03-01",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.iso.org/standard/82758.html",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Standard-derived",
+      "implementation_scope": "Provides canonical cloud vocabulary alignment alongside ISO/IEC 19086 SLA concepts (supersedes withdrawn ISO/IEC 17788:2014).",
+      "known_deviations": [
+        "Adopted for terminology definitions across comparison matrices; legacy ISO/IEC 17788:2014 references map to ISO/IEC 22123-1."
+      ],
+      "allowed_claim_template": "Cloud terminology aligns with ISO/IEC 22123-1 cloud computing vocabulary.",
+      "forbidden_claims": [
+        "Never claim ISO/IEC certification or accredited audit status for ServerCostIndex."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "ISO-IEC-19086-1",
+      "priority_tier": "P0",
+      "group_number": 2,
+      "organization": "ISO/IEC",
+      "standard_name": "Cloud Computing — Service Level Agreement (SLA) Framework Part 1",
+      "standard_version": "19086-1:2016",
+      "publication_date": "2016-09-15",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.iso.org/standard/67545.html",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Methodology adapted",
+      "evidence_category": "Provider-verified",
+      "implementation_scope": "Structures SLA uptime %, credit remedies, and maintenance carve-outs on provider dossiers and comparisons (marked Not disclosed if omitted).",
+      "known_deviations": [
+        "Tracks publicly published SLA commitments rather than private enterprise custom SLA schedules."
+      ],
+      "allowed_claim_template": "SLA comparison fields adapt ISO/IEC 19086-1 availability and remedy concepts.",
+      "forbidden_claims": [
+        "Never assert an SLA percentage without a direct provider SLA URL or imply ISO accreditation."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "ISO-IEC-27001-27017",
+      "priority_tier": "P0",
+      "group_number": 2,
+      "organization": "ISO/IEC",
+      "standard_name": "Information Security Management & Cloud Security Controls",
+      "standard_version": "27001:2022 / 27017:2015",
+      "publication_date": "2022-10-25",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.iso.org/standard/27001",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu"],
+      "scope_holder": "Provider_Disclosed_Asset",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Provider-verified",
+      "implementation_scope": "Records whether a provider publishes a scoped ISO/IEC 27001 or 27017 certificate and trust-center link on its official docs.",
+      "known_deviations": [
+        "Applies strictly to verified provider-disclosed certificate scope; ServerCostIndex itself does not perform ISO audits."
+      ],
+      "allowed_claim_template": "Provider security disclosures note scoped ISO/IEC 27001/27017 trust-center documentation where verifiable.",
+      "forbidden_claims": [
+        "Never generalize a single-facility ISO certificate to every global product line or claim ServerCostIndex is ISO-certified."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "SPEC-RG-2019-03",
+      "priority_tier": "P0",
+      "group_number": 1,
+      "organization": "SPEC Research Group (Standard Performance Evaluation Corporation)",
+      "standard_name": "Methodological Principles for Reproducible Performance Evaluation in Cloud Computing",
+      "standard_version": "SPEC-RG-2019-03 / IEEE TSE",
+      "publication_date": "2019-04-01",
+      "lifecycle_status": "Active",
+      "official_source": "https://research.spec.org/fileadmin/user_upload/documents/rg_cloud/endorsed_publications/SPEC_RG_2019_Methodological_Principles_for_Reproducible_Performance_Evaluation_in_Cloud_Computing.pdf",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Methodology adapted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Governs YABS analyzer and sci vps benchmark reporting: mandatory tool versions, kernel/virt metadata, sample count (n), and median/p95 spread disclosure.",
+      "known_deviations": [
+        "Entry/mid-tier VPS probes run fewer iterations (n=3 default in sci vps) than full multi-tenant cluster research trials and warn explicitly when n=1."
+      ],
+      "allowed_claim_template": "Benchmark disclosures adapt SPEC RG 2019 reproducibility principles (SPEC-informed methodology, not SPEC-certified).",
+      "forbidden_claims": [
+        "Never describe ServerCostIndex runs as SPEC-certified or official SPEC CPU submissions."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "SPEC-CLOUD-IAAS-2018",
+      "priority_tier": "P0",
+      "group_number": 1,
+      "organization": "SPEC (Standard Performance Evaluation Corporation)",
+      "standard_name": "SPEC Cloud IaaS 2018 (Retired Reference)",
+      "standard_version": "2018 (Retired 2026-10-23)",
+      "publication_date": "2018-11-01",
+      "lifecycle_status": "Retired",
+      "official_source": "https://www.spec.org/cloud_iaas2018/",
+      "applicable_categories": ["cloud", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Consulted purely as historical cloud provisioning methodology alongside SPEC RG 2019; excluded from live scoring and result badges.",
+      "known_deviations": [
+        "SPEC Cloud IaaS 2018 officially retired on 2026-10-23 and no longer accepts or permits independent new result publication."
+      ],
+      "allowed_claim_template": "Historical methodology reference noting SPEC Cloud IaaS 2018 (retired Oct 23, 2026).",
+      "forbidden_claims": [
+        "Never publish scores or comparisons claiming SPEC Cloud IaaS 2018 compliance or active benchmarking."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "FINOPS-UNIT-ECON",
+      "priority_tier": "P0",
+      "group_number": 3,
+      "organization": "FinOps Foundation",
+      "standard_name": "FinOps Framework & Cloud Unit Economics",
+      "standard_version": "2024 Framework",
+      "publication_date": "2024-03-01",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.finops.org/framework/",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Requirements implemented",
+      "evidence_category": "Standard-derived",
+      "implementation_scope": "Powers TCO24 equation, promo-vs-renewal cliff %, FX-before-subtraction rules, and unit metrics ($/vCPU partitioned by shared vs dedicated, $/GB RAM, $/TB storage, $/GPU-hr).",
+      "known_deviations": [
+        "Uses public list, promotional, and published renewal rates rather than private enterprise committed-use discounts or internal FOCUS billing exports.",
+        "Shared vCPU $/vCPU rankings are quarantined from dedicated physical core cohorts to prevent false equivalence."
+      ],
+      "allowed_claim_template": "24-month TCO and unit economics apply FinOps Cloud Unit Economics normalization rules.",
+      "forbidden_claims": [
+        "Never pool shared vCPUs with dedicated bare-metal cores in a unified $/vCPU leaderboard."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "IETF-RFC-5321-SMTP",
+      "priority_tier": "P0",
+      "group_number": 4,
+      "organization": "IETF (Internet Engineering Task Force)",
+      "standard_name": "Simple Mail Transfer Protocol — TCP Port 25 Relay (RFC 5321)",
+      "standard_version": "RFC 5321",
+      "publication_date": "2008-10-01",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.rfc-editor.org/rfc/rfc5321.html",
+      "applicable_categories": ["vps", "dedicated", "cloud", "network_smtp"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Requirements implemented",
+      "evidence_category": "Standard-derived",
+      "implementation_scope": "Defines outbound server-to-server MX relay (TCP 25) semantics and drives our 6-state Port 25 taxonomy + nc -vz probe verification.",
+      "known_deviations": [
+        "TCP 25 reachability checks verify network-edge permissiveness rather than third-party mailbox deliverability or spam reputation."
+      ],
+      "allowed_claim_template": "Outbound Port 25 relay evaluation distinguishes MTA-to-MX transport per IETF RFC 5321.",
+      "forbidden_claims": [
+        "Never conflate undisclosed provider SMTP documentation with blocked status."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "IETF-RFC-6409-8314",
+      "priority_tier": "P0",
+      "group_number": 4,
+      "organization": "IETF (Internet Engineering Task Force)",
+      "standard_name": "Message Submission for Mail & TLS Use (RFC 6409 / RFC 8314)",
+      "standard_version": "RFC 6409 (2011) + RFC 8314 (2018)",
+      "publication_date": "2018-01-01",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.rfc-editor.org/rfc/rfc6409.html",
+      "applicable_categories": ["vps", "dedicated", "cloud", "network_smtp"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Requirements implemented",
+      "evidence_category": "Standard-derived",
+      "implementation_scope": "Strictly separates client/app submission on Port 587/465 (RFC 6409 / RFC 8314 TLS) from Port 25 relay so blocked Port 25 hosts are accurately marked usable for relay APIs.",
+      "known_deviations": [
+        "External SMTP relay usability on Ports 587/465 assumes a configured upstream mail submission service."
+      ],
+      "allowed_claim_template": "Message submission (TCP 587/465) is tracked separately from Port 25 relay per RFC 6409 and RFC 8314.",
+      "forbidden_claims": [
+        "Never label Port 587 submission capability as unrestricted Port 25 MX relay."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "RIPE-ATLAS-RIPESTAT",
+      "priority_tier": "P0",
+      "group_number": 4,
+      "organization": "RIPE NCC",
+      "standard_name": "RIPE Atlas & RIPEstat Internet Measurements",
+      "standard_version": "RIPEstat Data API / RIPE Atlas",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.ripe.net/analyse/internet-measurements/ripe-atlas/about-ripe-atlas/",
+      "applicable_categories": ["vps", "dedicated", "cloud", "network_smtp"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Methodology adapted",
+      "evidence_category": "Independently measured",
+      "implementation_scope": "Verifies provider ASNs, announced IPv4 prefix counts, and distributed probe latency/reachability via /api/tool-search?mode=asn-ranges.",
+      "known_deviations": [
+        "RIPE Atlas reachability and RIPEstat BGP visibility measure public routing topology, not contractual port speed or guaranteed throughput SLAs."
+      ],
+      "allowed_claim_template": "ASN announcements and reachability observations use public RIPE NCC telemetry distinct from SLA speed guarantees.",
+      "forbidden_claims": [
+        "Never present RIPEstat or RIPE Atlas observations as contractual 10 Gbps throughput proof."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "MLCOMMONS-MLPERF",
+      "priority_tier": "P1",
+      "group_number": 1,
+      "organization": "MLCommons",
+      "standard_name": "MLPerf Inference & Training Disclosure Methodology",
+      "standard_version": "MLPerf Reference Rules",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://mlcommons.org/benchmarks/",
+      "applicable_categories": ["gpu", "cloud"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Methodology adapted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Separates Training vs Inference in GPU/VRAM calculators and enforces disclosure of model, quantization precision, KV-cache context length, batch size, and interconnect (SXM vs PCIe).",
+      "known_deviations": [
+        "Theoretical tok/s and cost/1M inference estimates are MLPerf-informed models, not official Closed-Division MLCommons hardware submissions."
+      ],
+      "allowed_claim_template": "GPU comparisons adopt MLCommons MLPerf workload/precision separation principles (not official MLPerf submissions unless cited).",
+      "forbidden_claims": [
+        "Never claim official MLPerf certification for estimated token throughput models."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "TPC-TRANSACTION-BENCH",
+      "priority_tier": "P1",
+      "group_number": 1,
+      "organization": "TPC (Transaction Processing Performance Council)",
+      "standard_name": "TPC Transaction Workload & Price/Performance Fair Comparison Principles",
+      "standard_version": "TPC Current Specifications",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.tpc.org/tpc_documents_current_versions/current_specifications5.asp",
+      "applicable_categories": ["vps", "dedicated", "cloud"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Planned P1 framework for transactional DB VPS/bare-metal comparisons requiring full system disclosure, IOPS/latency variance, and 3-year price/performance scope.",
+      "known_deviations": [
+        "ServerCostIndex does not run officially audited TPC-C or TPC-H publication kits on commercial VPS tiers."
+      ],
+      "allowed_claim_template": "Database cost-performance rules adapt TPC fair-comparison and full-disclosure principles.",
+      "forbidden_claims": [
+        "Never publish unofficial PostgreSQL/sysbench numbers as official TPC-C metrics."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "CSA-CCM-V4-1",
+      "priority_tier": "P1",
+      "group_number": 3,
+      "organization": "Cloud Security Alliance (CSA)",
+      "standard_name": "Cloud Controls Matrix (CCM v4.1), CAIQ & STAR Registry",
+      "standard_version": "CCM v4.1 (207 controls / 17 domains)",
+      "publication_date": "2026-01-29",
+      "lifecycle_status": "Active",
+      "official_source": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu"],
+      "scope_holder": "Provider_Disclosed_Asset",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Provider-verified",
+      "implementation_scope": "Planned P1 security audit fields tracking provider CSA STAR Registry status and distinguishing Level 1 CAIQ self-assessment from Level 2 third-party attestation.",
+      "known_deviations": [
+        "Evaluates provider-published STAR/CAIQ filings only; Level 1 self-assessments are labeled distinctly from audited Level 2 certifications."
+      ],
+      "allowed_claim_template": "Security compliance references check verifiable CSA STAR Registry entries and distinguish Level 1 CAIQ from Level 2 attestation.",
+      "forbidden_claims": [
+        "Never label Level 1 CAIQ self-assessments as third-party CSA audited certification."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "UPTIME-TIER-STANDARDS",
+      "priority_tier": "P1",
+      "group_number": 3,
+      "organization": "Uptime Institute",
+      "standard_name": "Data Center Tier Classification System (Tier I–IV)",
+      "standard_version": "Tier Standard Topology / Sustainability",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://uptimeinstitute.com/tier-certification/",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu"],
+      "scope_holder": "Provider_Disclosed_Asset",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Provider-verified",
+      "implementation_scope": "Enforces facility-level attribution (facility name, city, Design vs Constructed vs Operational certificate URL) before recording any Tier III/IV claim.",
+      "known_deviations": [
+        "Tier claims are strictly forbidden from being inferred by host country or inferred brand-wide from a single leased rack."
+      ],
+      "allowed_claim_template": "Data-center Tier claims require facility-specific Uptime Institute scope disclosure.",
+      "forbidden_claims": [
+        "Never label a global hosting brand Tier III or Tier IV without naming the exact certified facility and award stage."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "ACADEMIC-SYSTEMS-PROTOCOL",
+      "priority_tier": "P1",
+      "group_number": 7,
+      "organization": "ACM SIGMETRICS / USENIX ATC / OSDI / MLSys / EuroSys / IEEE TCC",
+      "standard_name": "Peer-Reviewed Cloud, GPU & Networking Experimental Methodologies",
+      "standard_version": "Literature Attribution Protocol",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://dl.acm.org/sigmetrics",
+      "applicable_categories": ["vps", "dedicated", "gpu", "cloud", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Methodology adapted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Adapts peer-reviewed tail-latency, continuous batching KV-cache, and noisy-neighbor methods (referencing published literature from ACM SIGMETRICS, USENIX ATC, OSDI, and MLSys).",
+      "known_deviations": [
+        "Commercial VPS/GPU environments differ from university testbeds; adaptations disclose hardware config and never attribute commercial test outcomes to universities."
+      ],
+      "allowed_claim_template": "Experimental design adapts published peer-reviewed methodology (without university or conference endorsement).",
+      "forbidden_claims": [
+        "Never imply MIT, UC Berkeley, Stanford, CMU, ETH Zurich, ACM, or USENIX endorsed ServerCostIndex results."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "CNCF-K8S-CONFORMANCE",
+      "priority_tier": "P2",
+      "group_number": 5,
+      "organization": "CNCF (Cloud Native Computing Foundation)",
+      "standard_name": "Certified Kubernetes Conformance Program",
+      "standard_version": "CNCF Software Conformance",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.cncf.io/training/certification/software-conformance/",
+      "applicable_categories": ["cloud", "platform_methodology"],
+      "scope_holder": "Provider_Disclosed_Asset",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Provider-verified",
+      "implementation_scope": "Future P2 scope for managed Kubernetes providers using official CNCF Conformance registry URLs and tested K8s minor versions.",
+      "known_deviations": [
+        "Deferred to P2; does not apply to unmanaged raw VPS plans."
+      ],
+      "allowed_claim_template": "Managed Kubernetes interoperability tracks provider-specific CNCF Certified Kubernetes versions.",
+      "forbidden_claims": [
+        "Never apply CNCF conformance badges to generic unmanaged VPS instances."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "DMTF-REDFISH-OCP",
+      "priority_tier": "P2",
+      "group_number": 1,
+      "organization": "DMTF & Open Compute Project (OCP)",
+      "standard_name": "DMTF Redfish Hardware Management & OCP Open Hardware Specs",
+      "standard_version": "Redfish DSP0266 / OCP",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.dmtf.org/standards/redfish",
+      "applicable_categories": ["dedicated", "gpu"],
+      "scope_holder": "Provider_Disclosed_Asset",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Provider-verified",
+      "implementation_scope": "Future P2 hardware inventory fields for bare-metal servers (BMC/Redfish out-of-band management and disclosed OCP hardware platforms).",
+      "known_deviations": [
+        "Deferred to P2 bare-metal inventory expansion; multi-tenant VPS plans generally do not expose Redfish endpoints."
+      ],
+      "allowed_claim_template": "Bare-metal hardware descriptors track Redfish/IPMI access and disclosed OCP specifications.",
+      "forbidden_claims": [
+        "Never assume Redfish or OCP compliance without explicit bare-metal vendor documentation."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "GSF-SCI-GREEN500",
+      "priority_tier": "P2",
+      "group_number": 6,
+      "organization": "Green Software Foundation & TOP500/Green500",
+      "standard_name": "Software Carbon Intensity (SCI) & Performance-per-Watt Reference",
+      "standard_version": "ISO/IEC 21031 (SCI) / Green500",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://sci.greensoftware.foundation/",
+      "applicable_categories": ["gpu", "dedicated", "cloud"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Future P2 schema slot for measured energy per workload (kWh / workload) strictly gated on measured PSU telemetry, Green500 submissions, or provider-published PUE/CFE data.",
+      "known_deviations": [
+        "Hard-blocked from synthesizing estimated kWh or gCO2eq from GPU TDP specs alone; returns Not disclosed until measured energy exists."
+      ],
+      "allowed_claim_template": "Energy efficiency metrics strictly require measured telemetry or provider PUE disclosures (zero TDP guesswork).",
+      "forbidden_claims": [
+        "Never estimate provider carbon intensity or kWh from retail GPU TDP ratings alone."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "CAIDA-ICANN-ROUTING",
+      "priority_tier": "P2",
+      "group_number": 4,
+      "organization": "CAIDA & ICANN",
+      "standard_name": "Internet Topology, Autonomous System Rank & DNS Identifier Governance",
+      "standard_version": "CAIDA AS Rank / ICANN DNS Reference",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://asrank.caida.org/",
+      "applicable_categories": ["vps", "dedicated", "cloud", "network_smtp"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Independently measured",
+      "implementation_scope": "Future P2 transit-cone and BGP resilience context paired with RIPEstat ASN observations and PTR/rDNS DNS reference rules.",
+      "known_deviations": [
+        "Snapshot AS-rank metrics describe control-plane peering topology only, not live dataplane congestion or jitter."
+      ],
+      "allowed_claim_template": "AS-cone context references CAIDA routing datasets with explicit snapshot dates.",
+      "forbidden_claims": [
+        "Never conflate AS customer-cone size with end-user download throughput."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "IEEE-ETSI-CLOUD-ARCH",
+      "priority_tier": "P2",
+      "group_number": 2,
+      "organization": "IEEE & ETSI",
+      "standard_name": "Distributed Systems, Cloud Architecture & NFV/Edge Infrastructure Research",
+      "standard_version": "IEEE Standards / ETSI NFV",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://standards.ieee.org/",
+      "applicable_categories": ["cloud", "dedicated", "network_smtp", "platform_methodology"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Research-supported",
+      "implementation_scope": "Monitors peer-reviewed IEEE/ETSI edge, NFV, and distributed systems standards to guide future container/edge evaluation fields.",
+      "known_deviations": [
+        "Consulted as secondary architectural research; not implemented as a compliance audit checklist."
+      ],
+      "allowed_claim_template": "Infrastructure definitions cross-reference published IEEE and ETSI technical documentation.",
+      "forbidden_claims": [
+        "Never imply IEEE or ETSI certification for ServerCostIndex rankings."
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "standard_id": "PHORONIX-PERFKIT-REPOS",
+      "priority_tier": "P1",
+      "group_number": 8,
+      "organization": "Phoronix Test Suite, PerfKitBenchmarker & Independent Benchmark Repositories",
+      "standard_name": "Reproducible Linux Hardware & Cross-Cloud Benchmark Suites & Result Databases",
+      "standard_version": "PTS / PKB / TOP500 / Netlib",
+      "publication_date": "Not disclosed",
+      "lifecycle_status": "Active",
+      "official_source": "https://www.phoronix-test-suite.com/",
+      "applicable_categories": ["vps", "dedicated", "cloud", "gpu"],
+      "scope_holder": "ServerCostIndex_Methodology",
+      "implementation_status": "Reference adopted",
+      "evidence_category": "Independently measured",
+      "implementation_scope": "Guides reproducible open-source Linux & cross-cloud execution harnesses (YABS, fio, sysbench, Phoronix, PerfKitBenchmarker) and external baseline cross-checks.",
+      "known_deviations": [
+        "External repository runs reflect their own hardware/region test configurations and cannot be copied onto unmeasured provider SKUs."
+      ],
+      "allowed_claim_template": "Experimental test harnesses align with reproducible open-source benchmark tooling (with explicit suite version & flags).",
+      "forbidden_claims": [
+        "Never import generic third-party PTS/PKB runs onto an untested VPS SKU as provider-measured proof."
+      ],
+      "last_reviewed": "2026-12-30"
+    }
+  ]
+}
