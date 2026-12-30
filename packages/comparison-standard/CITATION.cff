@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference the SCI-2027.1 comparison specification or SCI-STD-2027.1 institutional standards registry, please cite it using the metadata below."
+title: "ServerCostIndex Comparison Standard (SCI-2027.1) & Institutional Standards Registry (SCI-STD-2027.1)"
+version: "2027.1.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25799183"
+url: "https://servercostindex.online/en/research/comparison-standard-2027/"
+repository-code: "https://github.com/salalsall123-crypto/servercostindex-tco-tools"
+license: MIT
+authors:
+  - family-names: Rmai
+    given-names: Salaheddine
+    affiliation: ServerCostIndex
+keywords:
+  - server-comparison
+  - vps-tco
+  - cloud-finops
+  - smtp-port-25
+  - port-587
+  - rfc-6409
+  - nist-sp-800-145
+  - iso-iec-22123-1
+  - reproducible-benchmarks

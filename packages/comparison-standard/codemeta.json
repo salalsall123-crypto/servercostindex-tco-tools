@@ -1,0 +1,24 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ServerCostIndex Comparison Standard (SCI-2027.1 & SCI-STD-2027.1)",
+  "description": "Metadata-only public server comparison specification, TCO24 formulas, FinOps unit economics, and 8-group institutional standards registry (NIST, ISO/IEC, FinOps, IETF, SPEC, RIPE NCC, MLCommons).",
+  "codeRepository": "https://github.com/salalsall123-crypto/servercostindex-tco-tools",
+  "license": "https://spdx.org/licenses/MIT",
+  "version": "2027.1.0",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Salaheddine",
+      "familyName": "Rmai",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ServerCostIndex",
+        "url": "https://servercostindex.online"
+      }
+    }
+  ],
+  "keywords": ["VPS", "TCO24", "FinOps", "IETF RFC 6409", "NIST SP 800-145", "ISO/IEC 22123-1", "SPEC RG-2019-03", "MLPerf"]
+}

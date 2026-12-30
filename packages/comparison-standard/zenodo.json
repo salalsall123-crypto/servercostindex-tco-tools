@@ -1,0 +1,13 @@
+{
+  "title": "ServerCostIndex Comparison Standard (SCI-2027.1) & 8-Group Institutional Standards Registry (SCI-STD-2027.1)",
+  "upload_type": "dataset",
+  "description": "Open metadata-only technical schemas, TCO24 arithmetic formulas, 20-point pre-publication audit checklist (CMP-01..20), and the 21-entry 8-group institutional standards registry aligning ServerCostIndex comparisons with NIST, ISO/IEC, FinOps Foundation, IETF RFC 5321/6409/8314, SPEC, MLCommons, CSA STAR, and RIPE NCC. Contains zero proprietary server pricing dumps (SEC-03).",
+  "creators": [
+    {
+      "name": "Rmai, Salaheddine",
+      "affiliation": "ServerCostIndex"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["cloud-comparison", "tco24", "finops", "nist-sp-800-145", "ietf-rfc-6409", "spec-rg", "port-25"]
+}

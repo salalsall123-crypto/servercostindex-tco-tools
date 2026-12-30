@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://servercostindex.online/schemas/comparison-record.schema.json",
+  "title": "ServerCostIndex Comparison Record (SCI-2027.1)",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "provider_name",
+    "plan_name",
+    "category",
+    "currency",
+    "pricing",
+    "port_25_state",
+    "evidence_tier",
+    "source_url",
+    "last_verified_at"
+  ],
+  "properties": {
+    "claim_id": { "type": "string", "pattern": "^SCI-202[6-9]-[A-Z0-9-]+$" },
+    "provider_name": { "type": "string", "minLength": 1 },
+    "plan_name": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "enum": ["vps", "dedicated", "cloud", "gpu"] },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "pricing": {
+      "type": "object",
+      "required": ["setup", "promo_months", "promo_monthly", "renewal_months", "renewal_monthly", "mandatory_addons_monthly", "guaranteed_credits"],
+      "properties": {
+        "setup": { "type": "number", "minimum": 0 },
+        "promo_months": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "promo_monthly": { "type": "number", "minimum": 0 },
+        "renewal_months": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "renewal_monthly": { "type": "number", "minimum": 0 },
+        "mandatory_addons_monthly": { "type": "number", "minimum": 0 },
+        "guaranteed_credits": { "type": "number", "minimum": 0 },
+        "vat_included": { "type": ["boolean", "null"] }
+      }
+    },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "vcpu": { "type": ["number", "string"], "description": "Positive number or 'Not disclosed'" },
+        "ram_gb": { "type": ["number", "string"] },
+        "storage_gb": { "type": ["number", "string"] },
+        "storage_type": { "type": "string" },
+        "gpu_model": { "type": ["string", "null"] },
+        "gpu_vram_gb": { "type": ["number", "null"] },
+        "ipv4_included": { "type": ["boolean", "null"] },
+        "ptr_delegation": { "type": ["boolean", "string", "null"] }
+      }
+    },
+    "port_25_state": {
+      "type": "string",
+      "enum": ["open_default", "self_service_toggle", "ticket_unblock", "kyc_required", "blocked", "not_disclosed"]
+    },
+    "evidence_tier": {
+      "type": "string",
+      "enum": [
+        "officially_documented",
+        "independently_tested",
+        "api_observed",
+        "user_reported",
+        "conflicting_evidence",
+        "not_disclosed",
+        "calculated"
+      ]
+    },
+    "source_url": { "type": "string", "format": "uri" },
+    "last_verified_at": { "type": "string", "format": "date" }
+  }
+}
