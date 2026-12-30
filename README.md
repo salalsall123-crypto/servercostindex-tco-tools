@@ -6,6 +6,7 @@ Open JSON schema, deterministic `TCO24` reference formulas, and a 20-point audit
 **8-Group Standards Registry:** [Institutional Standards & Methodology (`SCI-STD-2027.1`)](https://servercostindex.online/en/standards-and-methodology/)  
 **Live Comparison Tool:** [ServerCostIndex Side-by-Side Comparator](https://servercostindex.online/en/tools/compare-plans/)  
 **Zenodo DOI:** `10.5281/zenodo.25799183`  
+**Video Walkthrough (YouTube):** [CLI Installation & TCO24 Live Test](https://youtu.be/3INfcYu5y3s)  
 **CLI Tool (PyPI):** `pip install servercostindex-online && sci find "4gb vps" --compare`
 
 > **Notice:** Compliance with published technical crawler, structured-data, and institutional methodology definitions establishes crawlability and reproducible verification—never certification, accreditation, or endorsement by any search engine, AI platform, standards body, or university. This repository intentionally contains **no proprietary provider catalog dumps** (`SEC-03`).

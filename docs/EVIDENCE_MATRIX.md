@@ -54,3 +54,4 @@
 - [Side-by-Side Comparison & FinOps Tool](https://servercostindex.online/en/tools/compare-plans/)
 - [VPS Port 25 Policy Index (`RFC 5321` vs `RFC 6409`)](https://servercostindex.online/en/port-25/)
 - [Public Bounded Verification Sample JSON (`SEC-03`)](https://servercostindex.online/api/public/sample-claims.json) · [llms.txt](https://servercostindex.online/llms.txt)
+- [Video Tutorial Walkthrough (CLI Install & TCO Verification)](https://youtu.be/3INfcYu5y3s)
