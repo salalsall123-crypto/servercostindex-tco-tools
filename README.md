@@ -27,3 +27,15 @@ Open JSON schema, deterministic `TCO24` reference formulas, and a 20-point audit
 - [Anthropic — Web Crawler Help Center (`Claude-SearchBot`, `Claude-User`, `ClaudeBot`)](https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
 - [Microsoft Bing — Webmaster Guidelines & IndexNow](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)
 - [Schema.org Dataset Vocabulary](https://schema.org/Dataset)
+
+## Open-Source Mirrors & Multilingual Guides
+- **GitHub (CLI `v0.3.0` Source):** https://github.com/salalsall123-crypto/servercost-tco
+- **PyPI (`servercostindex-online`):** https://pypi.org/project/servercostindex-online/
+- **GitLab Mirrors:** https://gitlab.com/salaeddi/comparison-standard · https://gitlab.com/salaeddi/servercostindex-online
+- **Framagit Mirrors (FR):** https://framagit.org/salaheddine/comparison-standard · https://framagit.org/salaheddine/servercostindex-online
+- **Bitbucket Mirror:** https://bitbucket.org/servercostindex/servercostindex-online
+- **Codeberg Mirrors:** https://codeberg.org/servercostindex1/comparison-standard · https://codeberg.org/servercostindex1/servercostindex-online
+- **Hugging Face Dataset:** https://huggingface.co/datasets/tradebordermai/servercostindex-comparison-standard-2027
+- **Launchpad Project & Releases:** https://launchpad.net/servercostindex-online
+- **Japanese Technical Guide (Qiita):** https://qiita.com/servercostindex/items/f3b5a25a7f836dad3f90
+- **Simplified Chinese Mirrors:** [Gitee Public Gist](https://gitee.com/salaeddi/codes/fdpc8mwb9j60snq3khe5i71) · [Telegraph 中文指南](https://telegra.ph/ServerCostIndex-SCI-20271-服务器对比标准8大机构规范与-CLI-v030-中文指南-12-30)
